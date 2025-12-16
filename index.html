@@ -16,7 +16,8 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      overflow: hidden;
+      overflow-y: auto; /* permite desplazarse si algo es largo */
+      position: relative;
     }
 
     /* CORAZONES */
@@ -43,6 +44,10 @@
       box-shadow: 0 10px 30px rgba(0,0,0,0.2);
       animation: fadeIn 1.5s;
       z-index: 10;
+
+      /* scroll interno si el contenido es largo */
+      max-height: 80vh;
+      overflow-y: auto;
     }
 
     h2 {
