@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Michelle 💜</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #f7c1d9, #c9b6ff);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* CORAZONES */
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 20px;
+      animation: floatUp linear infinite;
+      opacity: 0.6;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 0.7; }
+      to { transform: translateY(-110vh); opacity: 0; }
+    }
+
+    /* TARJETAS */
+    .card {
+      background: white;
+      width: 90%;
+      max-width: 430px;
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      animation: fadeIn 1.5s;
+      z-index: 10;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 12px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 25px;
+      border: none;
+      border-radius: 25px;
+      background: #b388ff;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    button:hover {
+      background: #9c6cff;
+    }
+
+    .hint {
+      font-size: 13px;
+      color: #777;
+      text-align: center;
+    }
+
+    .hidden { display: none; }
+
+    .poem {
+      font-size: 15px;
+      line-height: 1.6;
+      text-align: left;
+    }
+
+    .final-screen {
+      text-align: center;
+      animation: fadeIn 2s;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+
+<script>
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💜";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (6 + Math.random() * 4) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 10000);
+  }
+  setInterval(createHeart, 800);
+</script>
+
+<!-- LOGIN -->
+<div class="card" id="login">
+  <h2>Bienvenida, Michelle 💜</h2>
+  <input type="text" value="Michelle" disabled>
+  <input type="password" id="password" placeholder="Contraseña">
+  <div class="hint">Pista: está más cerca de ti de lo que crees </div>
+  <button onclick="login()">Entrar</button>
+  <p id="error" style="color:red; text-align:center; display:none;">Contraseña incorrecta</p>
+</div>
+
+<!-- POEMA -->
+<div class="card hidden" id="poem">
+  <h2>✨ Para ti ✨</h2>
+
+  <div class="poem">
+    <strong>Michelle, cuenta conmigo</strong><br><br>
+
+    Michelle, quiero que te detengas un momento y me leas,<br>
+    porque a veces el cansancio no nos deja ver con claridad.<br><br>
+
+    Eres la persona más especial que la vida puso en mi camino,<br>
+    y verte así, cargando con tanto, me duele de verdad.<br><br>
+
+    Esa mochila que llevas llena de dudas y de penas,<br>
+    no tienes por qué cargarla tú sola, ni en silencio.<br><br>
+
+    Comparte esa carga conmigo, deja que yo la sostenga,<br>
+    que para eso estamos, para darnos alivio y consuelo.<br><br>
+
+    No eres una molestia, ni tus problemas son pequeños,<br>
+    si a ti te pesan, a mí me importan el doble.<br><br>
+
+    Déjame ser tu apoyo cuando sientas que te rindes,<br>
+    y recordarte lo valioso que es tu corazón noble.<br><br>
+
+    Aquí estoy, Michelle, con el hombro listo y la mano extendida,<br>
+    hoy, mañana y siempre que la vida se ponga difícil.<br><br>
+
+    Eres mi mejor amiga, mi persona favorita,<br>
+    y juntos haremos que cualquier carga sea más fácil.
+  </div>
+
+  <button onclick="goFinal()">Continuar</button>
+</div>
+
+<!-- PANTALLA FINAL -->
+<div class="card hidden final-screen" id="final">
+  <h2>🌙 Vuelve aquí cuando lo necesites</h2>
+  <p>
+    No tienes que estar bien todo el tiempo.<br>
+    Pero nunca olvides esto:
+  </p>
+
+  <strong>No estás sola 💜</strong>
+  <p style="margin-top:10px;">🐾 Foxy siempre contigo</p>
+</div>
+
+<script>
+  function login() {
+    const pass = document.getElementById("password").value;
+    if (pass === "foxy") {
+      document.getElementById("login").classList.add("hidden");
+      document.getElementById("poem").classList.remove("hidden");
+    } else {
+      document.getElementById("error").style.display = "block";
+    }
+  }
+
+  function goFinal() {
+    document.getElementById("poem").classList.add("hidden");
+    document.getElementById("final").classList.remove("hidden");
+  }
+</script>
+
+</body>
+</html>
